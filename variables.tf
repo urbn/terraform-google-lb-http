@@ -83,6 +83,11 @@ variable connection_draining_timeout_sec {
   default = 60
 }
 
+variable log_sample_rate {
+  description = "Request logging sample rate (0.0-1.0) for all backends. Logging is left unmanaged when null."
+  default     = null
+}
+
 variable "https_redirect" {
   description = "Set to `true` to enable https redirect on the lb."
   type        = bool

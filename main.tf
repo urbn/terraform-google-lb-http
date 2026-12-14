@@ -89,6 +89,15 @@ resource "google_compute_backend_service" "default" {
   health_checks                   = [element(concat(google_compute_https_health_check.default.*.self_link, google_compute_http_health_check.default.*.self_link), count.index)]
   connection_draining_timeout_sec = var.connection_draining_timeout_sec
 
+  dynamic "log_config" {
+    for_each = var.log_sample_rate == null ? [] : [var.log_sample_rate]
+
+    content {
+      enable      = true
+      sample_rate = log_config.value
+    }
+  }
+
   dynamic "backend" {
     for_each = var.backends[count.index]
 
